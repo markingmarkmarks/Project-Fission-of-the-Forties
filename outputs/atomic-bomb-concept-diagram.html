@@ -1,0 +1,913 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Little Boy and Fat Man - Conceptual Animated Diagram</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --paper: #f4efe5;
+      --ink: #f7f4ec;
+      --muted: #b8bdc1;
+      --panel: #161b21;
+      --panel-2: #20262d;
+      --line: rgba(244, 239, 229, 0.22);
+      --teal: #44c7b8;
+      --red: #e36a57;
+      --gold: #dfbc5b;
+      --blue: #6da8e8;
+      --violet: #b58be7;
+      --green: #85c36b;
+      --shadow: 0 18px 60px rgba(0, 0, 0, 0.35);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        linear-gradient(135deg, rgba(227, 106, 87, 0.14), transparent 32%),
+        linear-gradient(225deg, rgba(68, 199, 184, 0.12), transparent 36%),
+        #0d1116;
+      color: var(--ink);
+    }
+
+    main {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 24px;
+      align-items: end;
+      padding: 28px clamp(18px, 4vw, 56px) 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.75rem, 3vw, 3.35rem);
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 0;
+      max-width: 880px;
+      color: var(--muted);
+      font-size: clamp(0.94rem, 1.15vw, 1.1rem);
+      line-height: 1.55;
+    }
+
+    .credit {
+      margin: 12px 0 0;
+      color: #f0d891;
+      font-size: 0.86rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .badge {
+      justify-self: end;
+      border: 1px solid rgba(223, 188, 91, 0.5);
+      color: #ffe3a2;
+      background: rgba(223, 188, 91, 0.1);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
+    .stage {
+      padding: clamp(16px, 3vw, 36px) clamp(14px, 3vw, 42px) 30px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      background: rgba(22, 27, 33, 0.78);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .icon-button {
+      width: 42px;
+      height: 42px;
+      display: inline-grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #222932;
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+      font-size: 1rem;
+    }
+
+    .icon-button:hover,
+    .icon-button:focus-visible {
+      transform: translateY(-1px);
+      border-color: rgba(244, 239, 229, 0.48);
+      background: #2b333d;
+      outline: none;
+    }
+
+    .icon-button svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    .segmented {
+      display: inline-grid;
+      grid-template-columns: repeat(3, minmax(86px, 1fr));
+      gap: 4px;
+      padding: 4px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #11161c;
+    }
+
+    .segmented button {
+      min-height: 34px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+
+    .segmented button.active {
+      background: var(--paper);
+      color: #15191f;
+    }
+
+    .speed {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: min(100%, 260px);
+      margin-left: auto;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    input[type="range"] {
+      width: 160px;
+      accent-color: var(--teal);
+    }
+
+    .diagram-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .diagram-card {
+      background: rgba(22, 27, 33, 0.9);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .card-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 14px;
+      padding: 18px 18px 10px;
+      align-items: start;
+    }
+
+    .card-head h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.25rem, 1.5vw, 1.65rem);
+      line-height: 1.1;
+      letter-spacing: 0;
+    }
+
+    .card-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+
+    .year {
+      color: #11161c;
+      background: var(--gold);
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-weight: 900;
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+
+    .viewport {
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      position: relative;
+      background:
+        linear-gradient(90deg, rgba(244, 239, 229, 0.035) 1px, transparent 1px),
+        linear-gradient(rgba(244, 239, 229, 0.035) 1px, transparent 1px),
+        #0f151b;
+      background-size: 34px 34px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .label {
+      font-size: 12px;
+      fill: #f6f0e5;
+      font-weight: 700;
+      paint-order: stroke;
+      stroke: rgba(15, 21, 27, 0.72);
+      stroke-width: 4px;
+      stroke-linejoin: round;
+    }
+
+    .small-label {
+      font-size: 10px;
+      fill: #c8ced2;
+      font-weight: 700;
+    }
+
+    .outline {
+      fill: rgba(244, 239, 229, 0.08);
+      stroke: rgba(244, 239, 229, 0.72);
+      stroke-width: 2;
+    }
+
+    .section-line {
+      stroke: rgba(244, 239, 229, 0.25);
+      stroke-width: 1.4;
+      stroke-dasharray: 6 6;
+    }
+
+    .callout {
+      stroke: rgba(244, 239, 229, 0.5);
+      stroke-width: 1.1;
+      fill: none;
+    }
+
+    .panel-seam {
+      stroke: rgba(244, 239, 229, 0.2);
+      stroke-width: 1.2;
+      fill: none;
+    }
+
+    .wire {
+      stroke: rgba(133, 195, 107, 0.72);
+      stroke-width: 1.6;
+      fill: none;
+      stroke-linecap: round;
+      stroke-dasharray: 5 6;
+    }
+
+    .rivet {
+      fill: rgba(244, 239, 229, 0.42);
+    }
+
+    .glow {
+      filter: drop-shadow(0 0 12px currentColor);
+    }
+
+    .flow-line {
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-dasharray: 7 12;
+      animation: dash 1.8s linear infinite;
+    }
+
+    .projectile {
+      animation: little-boy-slide 4.8s cubic-bezier(0.52, 0, 0.34, 1) infinite;
+    }
+
+    .meeting-flash {
+      animation: flash 4.8s ease-in-out infinite;
+      transform-origin: 445px 210px;
+    }
+
+    .implosion-ring {
+      fill: none;
+      stroke-width: 5;
+      transform-origin: 360px 220px;
+      animation: implode 4.8s ease-in-out infinite;
+    }
+
+    .pulse-dot {
+      animation: dot-pulse 4.8s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .core-glow {
+      animation: core-glow 4.8s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .wave-marker {
+      animation: wave-in 4.8s ease-in-out infinite;
+      transform-origin: 360px 220px;
+    }
+
+    .caption-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      padding: 14px;
+    }
+
+    .fact {
+      min-height: 92px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .fact b {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--paper);
+      font-size: 0.83rem;
+    }
+
+    .fact span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.4;
+    }
+
+    .comparison {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .compare-cell {
+      background: rgba(22, 27, 33, 0.96);
+      min-height: 74px;
+      padding: 13px;
+    }
+
+    .compare-cell b {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--paper);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+
+    .compare-cell span {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.42;
+    }
+
+    .human-note {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+      padding: 16px;
+      border: 1px solid rgba(227, 106, 87, 0.42);
+      background: rgba(227, 106, 87, 0.08);
+      border-radius: 8px;
+      color: #f5d8d3;
+      line-height: 1.5;
+    }
+
+    .human-note strong {
+      color: #fff4f1;
+    }
+
+    .human-note svg {
+      width: 28px;
+      height: 28px;
+      margin-top: 3px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+    }
+
+    body.paused .projectile,
+    body.paused .meeting-flash,
+    body.paused .flow-line,
+    body.paused .implosion-ring,
+    body.paused .pulse-dot,
+    body.paused .core-glow,
+    body.paused .wave-marker {
+      animation-play-state: paused;
+    }
+
+    body[data-view="little"] .fat-card,
+    body[data-view="fat"] .little-card {
+      display: none;
+    }
+
+    body[data-view="little"] .diagram-grid,
+    body[data-view="fat"] .diagram-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    body[data-speed="slow"] {
+      --duration-scale: 1.45;
+    }
+
+    @keyframes dash {
+      to {
+        stroke-dashoffset: -38;
+      }
+    }
+
+    @keyframes little-boy-slide {
+      0%, 12% {
+        transform: translateX(0);
+      }
+      52%, 70% {
+        transform: translateX(205px);
+      }
+      100% {
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes flash {
+      0%, 42%, 100% {
+        opacity: 0;
+        transform: scale(0.3);
+      }
+      54%, 68% {
+        opacity: 0.86;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes implode {
+      0%, 18% {
+        transform: scale(1);
+        opacity: 0.18;
+      }
+      52%, 68% {
+        transform: scale(0.35);
+        opacity: 0.95;
+      }
+      100% {
+        transform: scale(1);
+        opacity: 0.18;
+      }
+    }
+
+    @keyframes dot-pulse {
+      0%, 18%, 100% {
+        opacity: 0.4;
+        transform: scale(0.92);
+      }
+      46%, 64% {
+        opacity: 1;
+        transform: scale(1.2);
+      }
+    }
+
+    @keyframes core-glow {
+      0%, 35%, 100% {
+        opacity: 0.45;
+        transform: scale(1);
+      }
+      56%, 72% {
+        opacity: 1;
+        transform: scale(1.16);
+      }
+    }
+
+    @keyframes wave-in {
+      0%, 16% {
+        transform: scale(1);
+        opacity: 0.8;
+      }
+      52%, 66% {
+        transform: scale(0.38);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1);
+        opacity: 0.8;
+      }
+    }
+
+    @media (max-width: 980px) {
+      header {
+        grid-template-columns: 1fr;
+        align-items: start;
+      }
+
+      .badge {
+        justify-self: start;
+      }
+
+      .diagram-grid,
+      .comparison {
+        grid-template-columns: 1fr;
+      }
+
+      .caption-row {
+        grid-template-columns: 1fr;
+      }
+
+      .speed {
+        margin-left: 0;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .controls {
+        align-items: stretch;
+      }
+
+      .segmented {
+        width: 100%;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .segmented button {
+        font-size: 0.72rem;
+      }
+
+      .speed {
+        width: 100%;
+      }
+
+      input[type="range"] {
+        flex: 1;
+        width: auto;
+      }
+
+      .viewport {
+        aspect-ratio: 4 / 3;
+      }
+
+      .compare-cell {
+        min-height: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .projectile,
+      .meeting-flash,
+      .flow-line,
+      .implosion-ring,
+      .pulse-dot,
+      .core-glow,
+      .wave-marker {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body data-view="both">
+  <main>
+    <header>
+      <div>
+        <h1>Little Boy and Fat Man</h1>
+        <p class="subtitle">A non-operational animated internal diagram of the two atomic bombs used in 1945. The visuals show historical form, broad physical concepts, and comparison context while omitting construction dimensions, material recipes, and firing details.</p>
+        <p class="credit">Project credited to Minjae Lee</p>
+      </div>
+      <div class="badge">Conceptual exhibit diagram</div>
+    </header>
+
+    <section class="stage" aria-label="Animated conceptual diagrams">
+      <div class="controls" aria-label="Diagram controls">
+        <button class="icon-button" id="playPause" type="button" title="Pause animation" aria-label="Pause animation">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="6" y="5" width="4" height="14" rx="1"></rect>
+            <rect x="14" y="5" width="4" height="14" rx="1"></rect>
+          </svg>
+        </button>
+        <button class="icon-button" id="restart" type="button" title="Restart animation" aria-label="Restart animation">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 7h7a6 6 0 1 1-5.2 3H7.1A8 8 0 1 0 15 5H8V2L3 6l5 4V7z"></path>
+          </svg>
+        </button>
+        <div class="segmented" aria-label="Diagram view">
+          <button type="button" class="active" data-view-button="both">Both</button>
+          <button type="button" data-view-button="little">Little Boy</button>
+          <button type="button" data-view-button="fat">Fat Man</button>
+        </div>
+        <label class="speed" for="speed">Speed
+          <input id="speed" type="range" min="0.65" max="1.55" step="0.05" value="1">
+        </label>
+      </div>
+
+      <div class="diagram-grid">
+        <article class="diagram-card little-card">
+          <div class="card-head">
+            <div>
+              <h2>Little Boy</h2>
+              <p>Gun-type concept with a historically inspired outer silhouette, abstract internal zones, and uranium-235 identified without quantity or construction details.</p>
+            </div>
+            <span class="year">Hiroshima</span>
+          </div>
+          <div class="viewport">
+            <svg viewBox="0 0 720 450" role="img" aria-label="Conceptual animated internal diagram of Little Boy">
+              <defs>
+                <linearGradient id="littleShell" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#2f3943"></stop>
+                  <stop offset="0.45" stop-color="#54606b"></stop>
+                  <stop offset="1" stop-color="#202832"></stop>
+                </linearGradient>
+                <radialGradient id="littleFlash" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="#ffe9a8"></stop>
+                  <stop offset="0.55" stop-color="#e36a57" stop-opacity="0.65"></stop>
+                  <stop offset="1" stop-color="#e36a57" stop-opacity="0"></stop>
+                </radialGradient>
+              </defs>
+
+              <path d="M58 212 C78 138 162 106 288 106 L528 106 C602 106 650 154 666 214 C649 282 594 328 518 328 L288 328 C160 326 78 292 58 212Z" fill="url(#littleShell)" stroke="rgba(244,239,229,0.7)" stroke-width="2"></path>
+              <path d="M58 212 L28 166 L28 258 Z" fill="#252e37" stroke="rgba(244,239,229,0.55)" stroke-width="2"></path>
+              <path d="M104 128 L68 66 L148 118" fill="#29323b" stroke="rgba(244,239,229,0.42)" stroke-width="2"></path>
+              <path d="M104 296 L68 360 L148 308" fill="#29323b" stroke="rgba(244,239,229,0.42)" stroke-width="2"></path>
+              <path d="M64 212 L146 212 M160 126 C176 178 176 252 160 306 M548 110 C528 160 530 268 548 324" class="panel-seam"></path>
+              <g>
+                <circle class="rivet" cx="178" cy="126" r="2.3"></circle>
+                <circle class="rivet" cx="226" cy="116" r="2.3"></circle>
+                <circle class="rivet" cx="286" cy="112" r="2.3"></circle>
+                <circle class="rivet" cx="346" cy="112" r="2.3"></circle>
+                <circle class="rivet" cx="406" cy="112" r="2.3"></circle>
+                <circle class="rivet" cx="466" cy="116" r="2.3"></circle>
+                <circle class="rivet" cx="178" cy="304" r="2.3"></circle>
+                <circle class="rivet" cx="226" cy="316" r="2.3"></circle>
+                <circle class="rivet" cx="286" cy="322" r="2.3"></circle>
+                <circle class="rivet" cx="346" cy="322" r="2.3"></circle>
+                <circle class="rivet" cx="406" cy="322" r="2.3"></circle>
+                <circle class="rivet" cx="466" cy="318" r="2.3"></circle>
+              </g>
+
+              <line x1="160" y1="214" x2="550" y2="214" class="section-line"></line>
+              <rect x="154" y="188" width="342" height="52" rx="18" fill="rgba(109,168,232,0.12)" stroke="rgba(109,168,232,0.44)" stroke-width="2"></rect>
+              <line x1="172" y1="214" x2="405" y2="214" class="flow-line" stroke="#6da8e8"></line>
+              <rect x="156" y="242" width="82" height="34" rx="8" fill="rgba(227,106,87,0.12)" stroke="rgba(227,106,87,0.42)" stroke-width="1.6"></rect>
+              <path d="M172 252 h50 M172 263 h50" stroke="rgba(227,106,87,0.54)" stroke-width="1.5"></path>
+
+              <g class="projectile">
+                <rect x="188" y="184" width="66" height="60" rx="10" fill="#6da8e8" opacity="0.92"></rect>
+                <rect x="202" y="197" width="38" height="34" rx="7" fill="#cfe5ff" opacity="0.38"></rect>
+              </g>
+
+              <rect x="414" y="182" width="78" height="64" rx="12" fill="#44c7b8" opacity="0.9"></rect>
+              <circle cx="445" cy="214" r="76" class="meeting-flash" fill="url(#littleFlash)"></circle>
+
+              <rect x="518" y="156" width="70" height="118" rx="18" fill="rgba(223,188,91,0.16)" stroke="rgba(223,188,91,0.5)" stroke-width="2"></rect>
+              <path d="M538 174 h30 M538 192 h30 M538 210 h30 M538 228 h30 M538 246 h30" stroke="rgba(223,188,91,0.55)" stroke-width="2"></path>
+              <path d="M528 166 C482 146 414 146 364 166 C320 184 286 184 245 172" class="wire"></path>
+              <path d="M530 258 C480 286 420 286 370 264 C322 244 286 246 242 260" class="wire"></path>
+              <rect x="594" y="178" width="34" height="72" rx="10" fill="rgba(133,195,107,0.12)" stroke="rgba(133,195,107,0.5)" stroke-width="1.6"></rect>
+              <circle cx="611" cy="196" r="5" fill="#85c36b" opacity="0.72"></circle>
+              <circle cx="611" cy="232" r="5" fill="#85c36b" opacity="0.72"></circle>
+
+              <path d="M215 184 C206 150 188 132 162 120" class="callout"></path>
+              <text x="90" y="112" class="label">moving U-235 region</text>
+              <text x="192" y="267" class="small-label">quantity and shape omitted</text>
+
+              <path d="M452 180 C478 142 520 126 574 132" class="callout"></path>
+              <text x="526" y="126" class="label">target U-235 region</text>
+              <text x="408" y="272" class="small-label">meeting point</text>
+
+              <path d="M548 154 C562 116 612 92 654 104" class="callout"></path>
+              <text x="512" y="86" class="label">arming/sensing bay</text>
+
+              <path d="M120 315 C112 350 88 370 48 374" class="callout"></path>
+              <text x="48" y="392" class="label">tail assembly</text>
+
+              <path d="M196 244 C196 294 168 316 122 324" class="callout"></path>
+              <text x="98" y="344" class="label">abstract drive zone</text>
+
+              <path d="M594 180 C620 138 650 130 676 144" class="callout"></path>
+              <text x="568" y="154" class="small-label">generic sensors</text>
+
+              <text x="278" y="176" class="label">assembly path</text>
+              <text x="104" y="404" class="small-label">Shape and zones are simplified; no scale or build details are shown.</text>
+            </svg>
+          </div>
+          <div class="caption-row">
+            <div class="fact"><b>Fissile material</b><span>Used uranium-235. Exact mass, geometry, and assembly particulars are intentionally omitted.</span></div>
+            <div class="fact"><b>Historical fact</b><span>Dropped by the B-29 Enola Gay over Hiroshima on August 6, 1945.</span></div>
+            <div class="fact"><b>Fascinating fact</b><span>The full weapon was not test-detonated before wartime use; the design was considered comparatively predictable.</span></div>
+          </div>
+        </article>
+
+        <article class="diagram-card fat-card">
+          <div class="card-head">
+            <div>
+              <h2>Fat Man</h2>
+              <p>Implosion-type concept with a historically inspired rounded body, abstract synchronized compression layers, and plutonium-239 identified without quantity or construction details.</p>
+            </div>
+            <span class="year">Nagasaki</span>
+          </div>
+          <div class="viewport">
+            <svg viewBox="0 0 720 450" role="img" aria-label="Conceptual animated internal diagram of Fat Man">
+              <defs>
+                <radialGradient id="fatShell" cx="50%" cy="50%" r="60%">
+                  <stop offset="0" stop-color="#556270"></stop>
+                  <stop offset="0.72" stop-color="#323c47"></stop>
+                  <stop offset="1" stop-color="#202831"></stop>
+                </radialGradient>
+                <radialGradient id="fatCore" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="#ffe9a8"></stop>
+                  <stop offset="0.45" stop-color="#dfbc5b"></stop>
+                  <stop offset="1" stop-color="#e36a57" stop-opacity="0.35"></stop>
+                </radialGradient>
+              </defs>
+
+              <ellipse cx="360" cy="220" rx="232" ry="155" fill="url(#fatShell)" stroke="rgba(244,239,229,0.7)" stroke-width="2"></ellipse>
+              <path d="M139 194 L74 168 L82 271 L143 248" fill="#252e37" stroke="rgba(244,239,229,0.45)" stroke-width="2"></path>
+              <path d="M571 156 L654 132 L632 193" fill="#252e37" stroke="rgba(244,239,229,0.42)" stroke-width="2"></path>
+              <path d="M573 284 L654 308 L632 247" fill="#252e37" stroke="rgba(244,239,229,0.42)" stroke-width="2"></path>
+              <ellipse cx="360" cy="220" rx="206" ry="132" class="panel-seam"></ellipse>
+              <path d="M152 220 C204 178 260 154 360 154 C460 154 520 178 568 220 M152 220 C204 262 260 286 360 286 C460 286 520 262 568 220" class="panel-seam"></path>
+              <g>
+                <circle class="rivet" cx="202" cy="160" r="2.4"></circle>
+                <circle class="rivet" cx="256" cy="132" r="2.4"></circle>
+                <circle class="rivet" cx="318" cy="120" r="2.4"></circle>
+                <circle class="rivet" cx="382" cy="120" r="2.4"></circle>
+                <circle class="rivet" cx="446" cy="134" r="2.4"></circle>
+                <circle class="rivet" cx="506" cy="164" r="2.4"></circle>
+                <circle class="rivet" cx="202" cy="280" r="2.4"></circle>
+                <circle class="rivet" cx="256" cy="308" r="2.4"></circle>
+                <circle class="rivet" cx="318" cy="320" r="2.4"></circle>
+                <circle class="rivet" cx="382" cy="320" r="2.4"></circle>
+                <circle class="rivet" cx="446" cy="306" r="2.4"></circle>
+                <circle class="rivet" cx="506" cy="276" r="2.4"></circle>
+              </g>
+
+              <ellipse cx="360" cy="220" rx="170" ry="105" fill="rgba(181,139,231,0.08)" stroke="rgba(181,139,231,0.45)" stroke-width="2"></ellipse>
+              <ellipse cx="360" cy="220" rx="108" ry="70" fill="rgba(68,199,184,0.08)" stroke="rgba(68,199,184,0.5)" stroke-width="2"></ellipse>
+              <path d="M220 160 C258 188 282 202 318 204 M500 160 C462 188 438 202 402 204 M220 280 C258 252 282 238 318 236 M500 280 C462 252 438 238 402 236" class="wire"></path>
+
+              <ellipse cx="360" cy="220" rx="176" ry="112" class="implosion-ring" stroke="#b58be7"></ellipse>
+              <ellipse cx="360" cy="220" rx="134" ry="86" class="wave-marker" stroke="#44c7b8" stroke-width="3" fill="none" opacity="0.7"></ellipse>
+
+              <g fill="#e36a57" opacity="0.86">
+                <circle class="pulse-dot" cx="360" cy="80" r="8"></circle>
+                <circle class="pulse-dot" cx="486" cy="119" r="8"></circle>
+                <circle class="pulse-dot" cx="568" cy="220" r="8"></circle>
+                <circle class="pulse-dot" cx="486" cy="321" r="8"></circle>
+                <circle class="pulse-dot" cx="360" cy="360" r="8"></circle>
+                <circle class="pulse-dot" cx="234" cy="321" r="8"></circle>
+                <circle class="pulse-dot" cx="152" cy="220" r="8"></circle>
+                <circle class="pulse-dot" cx="234" cy="119" r="8"></circle>
+              </g>
+
+              <g stroke="#e36a57" stroke-width="2.5" stroke-linecap="round" opacity="0.72">
+                <line x1="360" y1="92" x2="360" y2="154"></line>
+                <line x1="475" y1="128" x2="430" y2="172"></line>
+                <line x1="553" y1="220" x2="476" y2="220"></line>
+                <line x1="475" y1="312" x2="430" y2="268"></line>
+                <line x1="360" y1="348" x2="360" y2="286"></line>
+                <line x1="245" y1="312" x2="290" y2="268"></line>
+                <line x1="167" y1="220" x2="244" y2="220"></line>
+                <line x1="245" y1="128" x2="290" y2="172"></line>
+              </g>
+
+              <circle cx="360" cy="220" r="44" class="core-glow" fill="url(#fatCore)"></circle>
+              <circle cx="360" cy="220" r="24" fill="#ffe9a8" opacity="0.9"></circle>
+              <circle cx="360" cy="220" r="56" fill="none" stroke="rgba(223,188,91,0.5)" stroke-width="1.5" stroke-dasharray="6 6"></circle>
+
+              <path d="M360 80 C398 58 442 58 486 86" class="callout"></path>
+              <text x="486" y="82" class="label">abstract pulse layer</text>
+
+              <path d="M360 176 C318 142 286 118 242 110" class="callout"></path>
+              <text x="116" y="108" class="label">compression shell</text>
+
+              <path d="M402 220 C478 238 536 270 594 324" class="callout"></path>
+              <text x="504" y="342" class="label">inward wave motion</text>
+
+              <path d="M360 220 C320 252 282 264 236 260" class="callout"></path>
+              <text x="102" y="272" class="label">Pu-239 core region</text>
+              <text x="318" y="338" class="small-label">mass and geometry omitted</text>
+              <path d="M498 160 C536 130 586 122 626 140" class="callout"></path>
+              <text x="536" y="120" class="small-label">generic signal wiring</text>
+              <text x="302" y="405" class="small-label">Symmetry is emphasized; construction specifics are intentionally absent.</text>
+            </svg>
+          </div>
+          <div class="caption-row">
+            <div class="fact"><b>Fissile material</b><span>Used plutonium-239. Exact mass, geometry, and initiation details are intentionally omitted.</span></div>
+            <div class="fact"><b>Historical fact</b><span>Dropped by the B-29 Bockscar over Nagasaki on August 9, 1945.</span></div>
+            <div class="fact"><b>Fascinating fact</b><span>The implosion design family was validated by the Trinity test on July 16, 1945.</span></div>
+          </div>
+        </article>
+      </div>
+
+      <section class="comparison" aria-label="High-level comparison">
+        <div class="compare-cell"><b>Design family</b><span>Little Boy: gun-type assembly. Fat Man: implosion-type assembly.</span></div>
+        <div class="compare-cell"><b>Isotopes</b><span>Little Boy used uranium-235; Fat Man used plutonium-239. Quantities are not shown.</span></div>
+        <div class="compare-cell"><b>Approx. yield</b><span>Often cited around 15 kilotons for Hiroshima and around 21 kilotons for Nagasaki.</span></div>
+        <div class="compare-cell"><b>Historical frame</b><span>The weapons marked the first and only wartime use of nuclear weapons.</span></div>
+      </section>
+
+      <section class="human-note">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2 2.8 20h18.4L12 2Z"></path>
+          <path d="M12 8v5"></path>
+          <path d="M12 17h.01"></path>
+        </svg>
+        <div><strong>Context matters.</strong> These diagrams are educational abstractions about historical artifacts and physics concepts. They avoid actionable weapon construction detail and should be read alongside the human consequences of Hiroshima and Nagasaki.</div>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    const body = document.body;
+    const playPause = document.getElementById("playPause");
+    const restart = document.getElementById("restart");
+    const speed = document.getElementById("speed");
+    const viewButtons = document.querySelectorAll("[data-view-button]");
+    const animatedSelectors = [
+      ".projectile",
+      ".meeting-flash",
+      ".flow-line",
+      ".implosion-ring",
+      ".pulse-dot",
+      ".core-glow",
+      ".wave-marker"
+    ];
+
+    function setPlayIcon(paused) {
+      playPause.title = paused ? "Play animation" : "Pause animation";
+      playPause.setAttribute("aria-label", paused ? "Play animation" : "Pause animation");
+      playPause.innerHTML = paused
+        ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7L8 5z"></path></svg>'
+        : '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg>';
+    }
+
+    playPause.addEventListener("click", () => {
+      body.classList.toggle("paused");
+      setPlayIcon(body.classList.contains("paused"));
+    });
+
+    restart.addEventListener("click", () => {
+      const nodes = document.querySelectorAll(animatedSelectors.join(","));
+      nodes.forEach((node) => {
+        node.style.animation = "none";
+        node.getBoundingClientRect();
+        node.style.animation = "";
+      });
+      body.classList.remove("paused");
+      setPlayIcon(false);
+    });
+
+    viewButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const view = button.dataset.viewButton;
+        body.dataset.view = view;
+        viewButtons.forEach((item) => item.classList.toggle("active", item === button));
+      });
+    });
+
+    speed.addEventListener("input", () => {
+      const value = Number(speed.value);
+      const duration = 4.8 / value;
+      document.querySelectorAll(animatedSelectors.join(",")).forEach((node) => {
+        node.style.animationDuration = `${duration}s`;
+      });
+    });
+  </script>
+</body>
+</html>
